@@ -10,10 +10,13 @@ export interface Runner {
   phone: string;
   address: string;
   joinedDate: string;
-  accountStatus: string;
+  /** Raw account state from the API: "active" | "suspended" | ... */
+  accountStatus: UserStatus;
   verification: VerificationStatus;
   transportMode: string;
-  status: UserStatus;
+  /** Availability label ("Available" | "Unavailable"), not account state.
+   *  Never branch on this for suspension — use accountStatus. */
+  status: string;
   balance: number;
   rating: number;
   totalReviews: number;

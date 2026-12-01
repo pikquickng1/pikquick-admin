@@ -18,11 +18,14 @@ export function useKYCList(
     queryFn: () => kycApi.getKYCList(status, filters, page),
   });
 
+  // Optional chaining on pagination too: `data` can be a non-nullish value
+  // without it, in which case `data?.pagination.x` throws rather than falling
+  // back, and the whole page dies on an otherwise successful response.
   const pagination = {
-    currentPage: data?.pagination.currentPage ?? page,
-    totalPages: data?.pagination.totalPages ?? 1,
-    totalItems: data?.pagination.totalItems ?? 0,
-    itemsPerPage: data?.pagination.itemsPerPage ?? LIMIT,
+    currentPage: data?.pagination?.currentPage ?? page,
+    totalPages: data?.pagination?.totalPages ?? 1,
+    totalItems: data?.pagination?.totalItems ?? 0,
+    itemsPerPage: data?.pagination?.itemsPerPage ?? LIMIT,
   };
 
   return {

@@ -5,6 +5,7 @@ import {
   TransactionDetails,
 } from "../types/transaction.types";
 import { transactionService } from "@/lib/services";
+import { statusToApi } from "@/lib/utils/status";
 
 export const transactionApi = {
   getTransactionsList: async (
@@ -15,9 +16,12 @@ export const transactionApi = {
       const response = await transactionService.getTransactions({
         page,
         pageSize: 10,
-        search: filters.search,
-        type: filters.type,
-        status: filters.status,
+        search: filters.search || undefined,
+        // statusToApi drops the "__all__" sentinel. Without it the backend
+        // got where type = '__all__' and matched nothing, so the Transaction
+        // Overview page was always empty.
+        type: statusToApi(filters.type),
+        status: statusToApi(filters.status),
         dateFrom: filters.dateRange?.from.toISOString(),
         dateTo: filters.dateRange?.to.toISOString(),
       });

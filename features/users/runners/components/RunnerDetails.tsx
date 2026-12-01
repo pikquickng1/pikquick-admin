@@ -250,7 +250,7 @@ export function RunnerDetails({ runnerId, onBack }: RunnerDetailsProps) {
             <div className="bg-white rounded-2xl border border-light p-6">
               <RunnerAdminActions
                 runnerId={runnerId}
-                accountStatus={runner.status}
+                accountStatus={runner.accountStatus}
                 userName={runner.name}
                 userEmail={runner.email}
                 onActionComplete={refetch}

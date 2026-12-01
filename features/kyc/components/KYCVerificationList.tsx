@@ -26,7 +26,7 @@ export function KYCVerificationList() {
   const [selectedVerificationId, setSelectedVerificationId] = useState<string | null>(null);
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
 
-  const { verifications, loading, pagination, refetch } = useKYCList(
+  const { verifications, loading, error, pagination, refetch } = useKYCList(
     activeTab,
     filters,
     currentPage,
@@ -117,6 +117,12 @@ export function KYCVerificationList() {
 
   if (loading) {
     return <LoadingState label="Loading KYC verifications..." />;
+  }
+
+  // Without this a failing request rendered as an ordinary empty table, which
+  // is how a 500 here read to QA as "no verification records".
+  if (error) {
+    return <div className="text-red-500">{error}</div>;
   }
 
   return (

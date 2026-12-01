@@ -9,8 +9,11 @@ export interface Requester {
   phone: string;
   address: string;
   joinedDate: string;
-  accountStatus: string;
-  status: RequesterAccountStatus;
+  /** Raw account state from the API: "active" | "suspended" | ... */
+  accountStatus: RequesterAccountStatus;
+  /** Display label only. The API collapses "suspended" into "Inactive", so
+   *  never branch on this — use accountStatus. */
+  status: string;
   balance: number;
   tasksPosted: number;
 }

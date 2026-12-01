@@ -163,7 +163,7 @@ export function RequesterDetails({ requesterId, onBack }: RequesterDetailsProps)
           <div className="bg-white rounded-2xl border border-light p-6">
             <RequesterAdminActions
               requesterId={requesterId}
-              accountStatus={requester.status}
+              accountStatus={requester.accountStatus}
               userName={requester.name}
               userEmail={requester.email}
               onActionComplete={refetch}
